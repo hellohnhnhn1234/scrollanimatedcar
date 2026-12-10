@@ -234,6 +234,7 @@ h1 em {
   height: 57%;
   display: grid;
   place-items: center;
+  will-change: transform;
 }
 
 .stage-glow {
@@ -274,7 +275,7 @@ h1 em {
 }
 
 .car-image-cutout {
-  opacity: 0;
+  opacity: 1;
   transition: opacity .2s ease;
 }
 
@@ -1043,6 +1044,7 @@ h1 em {
     transform: scale(0.75);
     opacity: 0.9;
   }
+
   75%,
   100% {
     transform: scale(1.85);
@@ -1131,4 +1133,601 @@ h1 em {
   line-height: 1.45;
   margin: 0;
   color: rgba(242, 241, 233, 0.84);
+}
+
+
+/* ==========================================================================
+   Scroll-Driven Side Info Slider (Docked Left Edge)
+   ========================================================================== */
+
+.side-slider {
+  position: absolute;
+  left: 32px;
+  top: 50%;
+  transform: translate(-28px, -50%);
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.side-slider.side-slider-visible {
+  opacity: 1;
+  transform: translate(0, -50%);
+  pointer-events: auto;
+}
+
+.side-slider-card {
+  width: 276px;
+  padding: 18px 18px 16px;
+  background: rgba(16, 17, 15, 0.88);
+  border: 1px solid rgba(242, 241, 233, 0.18);
+  border-left: 3px solid var(--lime);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+  color: var(--paper);
+  animation: sliderFadeIn 0.28s ease;
+}
+
+@keyframes sliderFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.side-slider-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--display);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 6px;
+}
+
+.side-slider-live {
+  font-size: 8.5px;
+  padding: 2px 6px;
+  background: rgba(211, 255, 69, 0.14);
+  border: 1px solid rgba(211, 255, 69, 0.35);
+  color: var(--lime);
+}
+
+.side-slider-card h4 {
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+  color: var(--paper);
+}
+
+.side-slider-spec {
+  font-family: var(--display);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(242, 241, 233, 0.58);
+  margin-bottom: 8px;
+}
+
+.side-slider-card p {
+  font-family: var(--body);
+  font-size: 12.5px;
+  line-height: 1.45;
+  margin: 0;
+  color: rgba(242, 241, 233, 0.84);
+}
+
+.side-slider-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rail-step {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  background: rgba(16, 17, 15, 0.72);
+  border: 1px solid rgba(242, 241, 233, 0.18);
+  color: rgba(242, 241, 233, 0.6);
+  font-family: var(--display);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.rail-step:hover,
+.rail-step.rail-step-active {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--ink);
+}
+
+.hotspot-node.hotspot-scroll-active .hotspot-core {
+  box-shadow: 0 0 0 4px rgba(211, 255, 69, 0.35);
+  transform: scale(1.25);
+}
+
+@media (max-width: 820px) {
+  .side-slider {
+    right: 16px;
+    left: 16px;
+    top: auto;
+    bottom: 54px;
+    transform: translateY(16px);
+    justify-content: flex-end;
+  }
+  .side-slider.side-slider-visible {
+    transform: translateY(0);
+  }
+  .side-slider-card {
+    width: 100%;
+    max-width: 310px;
+  }
+}
+
+
+/* ==========================================================================
+   Scroll-Driven Side Info Slider (Docked Left Edge)
+   ========================================================================== */
+
+.side-slider {
+  position: absolute;
+  left: 32px;
+  top: 50%;
+  transform: translate(-28px, -50%);
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.side-slider.side-slider-visible {
+  opacity: 1;
+  transform: translate(0, -50%);
+  pointer-events: auto;
+}
+
+.side-slider-card {
+  width: 276px;
+  padding: 18px 18px 16px;
+  background: rgba(16, 17, 15, 0.88);
+  border: 1px solid rgba(242, 241, 233, 0.18);
+  border-left: 3px solid var(--lime);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+  color: var(--paper);
+  animation: sliderFadeIn 0.28s ease;
+}
+
+@keyframes sliderFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.side-slider-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--display);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 6px;
+}
+
+.side-slider-live {
+  font-size: 8.5px;
+  padding: 2px 6px;
+  background: rgba(211, 255, 69, 0.14);
+  border: 1px solid rgba(211, 255, 69, 0.35);
+  color: var(--lime);
+}
+
+.side-slider-card h4 {
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+  color: var(--paper);
+}
+
+.side-slider-spec {
+  font-family: var(--display);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(242, 241, 233, 0.58);
+  margin-bottom: 8px;
+}
+
+.side-slider-card p {
+  font-family: var(--body);
+  font-size: 12.5px;
+  line-height: 1.45;
+  margin: 0;
+  color: rgba(242, 241, 233, 0.84);
+}
+
+.side-slider-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rail-step {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  background: rgba(16, 17, 15, 0.72);
+  border: 1px solid rgba(242, 241, 233, 0.18);
+  color: rgba(242, 241, 233, 0.6);
+  font-family: var(--display);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.rail-step:hover,
+.rail-step.rail-step-active {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--ink);
+}
+
+.hotspot-node.hotspot-scroll-active .hotspot-core {
+  box-shadow: 0 0 0 4px rgba(211, 255, 69, 0.35);
+  transform: scale(1.25);
+}
+
+@media (max-width: 820px) {
+  .side-slider {
+    right: 16px;
+    left: 16px;
+    top: auto;
+    bottom: 54px;
+    transform: translateY(16px);
+    justify-content: flex-end;
+  }
+  .side-slider.side-slider-visible {
+    transform: translateY(0);
+  }
+  .side-slider-card {
+    width: 100%;
+    max-width: 310px;
+  }
+}
+
+
+/* ==========================================================================
+   Section 4: Click-to-Reveal + Scroll-Synced Cloth Unveil
+   ========================================================================== */
+
+.reveal-section {
+  position: relative;
+  height: 100vh;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.reveal-section.reveal-clickable {
+  cursor: pointer;
+}
+
+.reveal-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.reveal-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, rgba(16, 17, 15, 0.65) 0%, transparent 45%),
+    linear-gradient(to bottom, rgba(16, 17, 15, 0.55) 0%, transparent 28%, transparent 72%, rgba(16, 17, 15, 0.72) 100%);
+}
+
+.reveal-overlay {
+  position: relative;
+  z-index: 4;
+  height: 100%;
+  padding: 42px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.reveal-header {
+  max-width: 440px;
+}
+
+.reveal-header h2 {
+  font-family: var(--display);
+  font-size: clamp(46px, 6vw, 88px);
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.reveal-header h2 em {
+  font-style: normal;
+  color: var(--lime);
+}
+
+.reveal-trigger-pill {
+  align-self: flex-start;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  background: var(--lime);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.reveal-trigger-pill:hover {
+  transform: translateY(-2px);
+  background: var(--paper);
+}
+
+.reveal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--display);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(242, 241, 233, 0.72);
+}
+
+.reveal-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--lime);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Section 5: Editorial FAQ (Spyker Reference Hover Invert + Floating Preview)
+   ========================================================================== */
+
+.faq-section {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 110px 42px 120px;
+}
+
+.faq-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.faq-header {
+  margin-bottom: 48px;
+}
+
+.faq-header h2 {
+  font-family: var(--display);
+  font-size: clamp(38px, 4.8vw, 68px);
+  letter-spacing: -0.045em;
+  line-height: 0.94;
+  font-weight: 700;
+  margin: 0;
+}
+
+.faq-list {
+  border-top: 1px solid rgba(16, 17, 15, 0.16);
+}
+
+.faq-row {
+  position: relative;
+  border-bottom: 1px solid rgba(16, 17, 15, 0.16);
+  transition: background-color 0.28s ease, color 0.28s ease;
+}
+
+.faq-row:hover,
+.faq-row.faq-row-open {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.faq-trigger {
+  position: relative;
+  width: 100%;
+  background: transparent;
+  color: inherit;
+  padding: 26px 18px;
+  display: grid;
+  grid-template-columns: 180px 1fr auto;
+  align-items: center;
+  gap: 24px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.faq-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.faq-row:hover .faq-meta,
+.faq-row.faq-row-open .faq-meta {
+  color: var(--lime);
+  opacity: 1;
+}
+
+.faq-question {
+  font-family: var(--display);
+  font-size: clamp(17px, 1.8vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.faq-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.faq-stat {
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.58;
+}
+
+.faq-row:hover .faq-stat,
+.faq-row.faq-row-open .faq-stat {
+  opacity: 0.9;
+}
+
+.faq-arrow {
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.faq-row:hover .faq-arrow {
+  color: var(--lime);
+  transform: translateX(4px);
+}
+
+.faq-arrow.faq-arrow-open {
+  color: var(--lime);
+  transform: rotate(90deg);
+}
+
+/* Floating preview image card on hover */
+.faq-hover-preview {
+  position: absolute;
+  right: 90px;
+  top: 50%;
+  transform: translateY(-50%) scale(0.92);
+  width: 240px;
+  aspect-ratio: 16 / 10;
+  background: var(--ink);
+  border: 1px solid rgba(211, 255, 69, 0.45);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 15;
+  transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-hover-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.faq-row:hover .faq-hover-preview {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+
+.faq-answer-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-row.faq-row-open .faq-answer-wrap {
+  grid-template-rows: 1fr;
+}
+
+.faq-answer {
+  overflow: hidden;
+  font-family: var(--body);
+  font-size: 14.5px;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0 18px 0 222px;
+  max-width: 820px;
+  color: rgba(242, 241, 233, 0.8);
+}
+
+.faq-row.faq-row-open .faq-answer {
+  padding-bottom: 26px;
+}
+
+@media (max-width: 820px) {
+  .reveal-overlay {
+    padding: 24px 22px;
+  }
+  .faq-section {
+    padding: 72px 22px;
+  }
+  .faq-trigger {
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    padding: 20px 14px;
+  }
+  .faq-meta {
+    grid-column: 1 / -1;
+  }
+  .faq-stat,
+  .faq-hover-preview {
+    display: none;
+  }
+  .faq-answer {
+    padding-left: 14px;
+  }
 }

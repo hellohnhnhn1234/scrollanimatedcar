@@ -3,6 +3,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, ArrowUp, Menu, Play, X } from "lucide-react";
 import { useVideoFrames } from "@/hooks/useVideoFrames";
+import { RevealSection } from "@/components/RevealSection";
+import { FaqSection } from "@/components/FaqSection";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -223,12 +225,13 @@ export default function Home() {
           start: "top top",
           end: "+=7200",
           pin: true,
-          scrub: 0.55,
+          scrub: 0.75,
           anticipatePin: 1,
+          refreshPriority: 10,
           onUpdate: (self) => {
             const p = self.progress;
-            const expStart = 0.22;
-            const expEnd = 0.86;
+            const expStart = 0.24;
+            const expEnd = 0.87;
             const rawExp = (p - expStart) / (expEnd - expStart);
             const expProgress = Math.max(0, Math.min(1, rawExp));
             const count = Math.max(1, totalFramesRef.current || 120);
@@ -284,7 +287,7 @@ export default function Home() {
           0.01
         );
 
-      // Phase 1b (0.00 -> 0.18): BMW stays right there and glides to center stage
+      // Phase 1b (0.00 -> 0.18): BMW glides smoothly to dead-center stage
       tl.to(
         ".car-stage",
         {
@@ -294,46 +297,68 @@ export default function Home() {
           yPercent: 50,
           scale: 1.06,
           duration: 0.18,
-          ease: "power2.inOut",
+          ease: "sine.inOut",
         },
         0
       );
 
-      // Phase 2 (0.18 -> 0.20): Brief beat once centered, then immediate transition
-
-      // Phase 3 (0.20 -> 0.24): Crossfade static BMW into the exploded-view canvas
+      // Phase 2 & 3 (0.17 -> 0.29): Slow, silky cross-dissolve from #F2F1E9 paper to dark video backdrop
       tl.to(
-        ".exploded-canvas-wrap",
+        stage,
         {
-          opacity: 1,
-          scale: 1,
-          duration: 0.04,
-          ease: "power2.out",
+          backgroundColor: "#10110F",
+          duration: 0.12,
+          ease: "sine.inOut",
         },
-        0.2
-      ).to(
-        ".car-stage",
-        {
-          opacity: 0,
-          duration: 0.035,
-          ease: "power2.in",
-        },
-        0.21
-      );
+        0.17
+      )
+        .to(
+          ".exploded-canvas-wrap",
+          {
+            opacity: 1,
+            scale: 1,
+            duration: 0.11,
+            ease: "sine.inOut",
+          },
+          0.18
+        )
+        .to(
+          ".car-stage",
+          {
+            opacity: 0,
+            duration: 0.1,
+            ease: "sine.inOut",
+          },
+          0.19
+        );
 
-      // Phase 4 (0.23 -> 0.94): Technical HUD fades in during slow-motion explosion
+      // Phase 4 (0.25 -> 0.94): Technical HUD fades in gently during slow-motion explosion
       tl.fromTo(
         ".explosion-hud",
         { opacity: 0, y: 16 },
-        { opacity: 1, y: 0, duration: 0.04, ease: "power2.out" },
-        0.23
+        { opacity: 1, y: 0, duration: 0.06, ease: "power2.out" },
+        0.25
       );
     }, stage);
+
+    ScrollTrigger.refresh();
 
     return () => ctx.revert();
   }, [drawFrame, totalFramesRef]);
 
-  const globalProgress = 0.22 + scrollState.explosionProgress * (0.86 - 0.22);
+  const globalProgress = 0.24 + scrollState.explosionProgress * (0.87 - 0.24);
+
+  // Scroll-driven active part index (0..4) across the explosion timeline
+  const scrollActiveIndex = Math.min(
+    HOTSPOTS.length - 1,
+    Math.max(0, Math.floor((scrollState.explosionProgress / 0.92) * HOTSPOTS.length))
+  );
+  const sliderSpot =
+    HOTSPOTS.find((s) => s.id === activeHotspot) ?? HOTSPOTS[scrollActiveIndex];
+  const showSideSlider =
+    scrollState.inExplosion &&
+    scrollState.explosionProgress >= 0.04 &&
+    scrollState.explosionProgress <= 0.95;
 
   const scrollToExplosion = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -411,16 +436,11 @@ export default function Home() {
           <span>PRECISION / EMOTION</span>
         </div>
 
-        {/* Static Hero BMW that stays anchored & glides to center */}
+        {/* Static Hero BMW (clean cutout only — no track background) */}
         <div className="car-stage" aria-label="Green sports coupe hero image">
           <div className="stage-glow" />
           <div className="car-frame car-frame-back" />
           <div className="car-frame" />
-          <img
-            className="car-image car-image-fallback"
-            src="/car-source.png"
-            alt="Green sports coupe on a mountain race track"
-          />
           <img
             className="car-image car-image-cutout"
             src="/car-cutout.png"
@@ -475,6 +495,7 @@ export default function Home() {
                 globalProgress >= spot.appearAt &&
                 globalProgress <= spot.fadeOutAt;
               const isOpen = visible && activeHotspot === spot.id;
+              const isScrollActive = visible && sliderSpot.id === spot.id;
               const pos = interpolatePath(
                 spot.path,
                 scrollState.explosionProgress
@@ -485,7 +506,7 @@ export default function Home() {
                   key={spot.id}
                   className={`hotspot-node ${visible ? "hotspot-visible" : ""} ${
                     isOpen ? "hotspot-open" : ""
-                  }`}
+                  } ${isScrollActive ? "hotspot-scroll-active" : ""}`}
                   style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
                   onMouseEnter={() => visible && setActiveHotspot(spot.id)}
                   onMouseLeave={() =>
@@ -526,6 +547,46 @@ export default function Home() {
               );
             })}
           </div>
+
+          {/* Scroll-driven Side Info Slider (docked on the right edge, never center) */}
+          <aside
+            className={`side-slider ${showSideSlider ? "side-slider-visible" : ""}`}
+            aria-label="Active component details"
+          >
+            <div className="side-slider-rail" aria-hidden="true">
+              {HOTSPOTS.map((spot) => (
+                <button
+                  key={spot.id}
+                  type="button"
+                  className={`rail-step ${
+                    sliderSpot.id === spot.id ? "rail-step-active" : ""
+                  }`}
+                  onMouseEnter={() => setActiveHotspot(spot.id)}
+                  onMouseLeave={() => setActiveHotspot(null)}
+                  onClick={() =>
+                    setActiveHotspot((curr) =>
+                      curr === spot.id ? null : spot.id
+                    )
+                  }
+                  aria-label={`Inspect ${spot.title}`}
+                >
+                  <span>{spot.index}</span>
+                </button>
+              ))}
+            </div>
+
+            <div className="side-slider-card" key={sliderSpot.id}>
+              <div className="side-slider-meta">
+                <span>
+                  {sliderSpot.index} / {sliderSpot.part}
+                </span>
+                <span className="side-slider-live">AUTO · SCROLL</span>
+              </div>
+              <h4>{sliderSpot.title}</h4>
+              <div className="side-slider-spec">{sliderSpot.spec}</div>
+              <p>{sliderSpot.desc}</p>
+            </div>
+          </aside>
 
           <div className="hud-bottom">
             <span>
@@ -626,6 +687,12 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Section 4: Click-to-Reveal + Scroll-Synced Cloth Unveil */}
+      <RevealSection />
+
+      {/* Section 5: Editorial FAQ (Hover Row Invert + Floating Preview) */}
+      <FaqSection />
 
       {showMotion && (
         <div
