@@ -1,0 +1,447 @@
+[
+  {
+    "name": "Wheels Logo_BMW logoW_0",
+    "vertices": 28,
+    "triangles": 16
+  },
+  {
+    "name": "Wheels Logo_BMW logo_0",
+    "vertices": 28,
+    "triangles": 16
+  },
+  {
+    "name": "Wheels Logo_BMW logoB_0",
+    "vertices": 160,
+    "triangles": 256
+  },
+  {
+    "name": "Trunk_Car paint_0",
+    "vertices": 589,
+    "triangles": 1092
+  },
+  {
+    "name": "Tank Lid_Car paint_0",
+    "vertices": 40,
+    "triangles": 66
+  },
+  {
+    "name": "Tail Lights In 2_Glass_0",
+    "vertices": 340,
+    "triangles": 558
+  },
+  {
+    "name": "Tail Light Small Glass_Glass.001_0",
+    "vertices": 60,
+    "triangles": 88
+  },
+  {
+    "name": "Tail Light Small_Material.005_0",
+    "vertices": 60,
+    "triangles": 88
+  },
+  {
+    "name": "Tail Light In_Material.007_0",
+    "vertices": 120,
+    "triangles": 160
+  },
+  {
+    "name": "Tail Light Glass_Glass_0",
+    "vertices": 352,
+    "triangles": 606
+  },
+  {
+    "name": "Tail Light_Material.005_0",
+    "vertices": 358,
+    "triangles": 616
+  },
+  {
+    "name": "Steering Wheel_Material_0",
+    "vertices": 604,
+    "triangles": 936
+  },
+  {
+    "name": "Sides Skirts_Material_0",
+    "vertices": 720,
+    "triangles": 1316
+  },
+  {
+    "name": "Sides_Car paint_0",
+    "vertices": 364,
+    "triangles": 628
+  },
+  {
+    "name": "Side Windows Frames_Material_0",
+    "vertices": 646,
+    "triangles": 1122
+  },
+  {
+    "name": "Side Windows_Glass_0",
+    "vertices": 90,
+    "triangles": 112
+  },
+  {
+    "name": "Side View Mirrors Body_Material_0",
+    "vertices": 514,
+    "triangles": 878
+  },
+  {
+    "name": "Side View Mirrors _Mirror_0",
+    "vertices": 240,
+    "triangles": 120
+  },
+  {
+    "name": "Roof Tail_Material_0",
+    "vertices": 120,
+    "triangles": 132
+  },
+  {
+    "name": "Roof Deco_Material_0",
+    "vertices": 160,
+    "triangles": 312
+  },
+  {
+    "name": "Roof_Material_0",
+    "vertices": 316,
+    "triangles": 592
+  },
+  {
+    "name": "Rear View Mirror_Material_0",
+    "vertices": 140,
+    "triangles": 228
+  },
+  {
+    "name": "M4Logo Front_Material.011_0",
+    "vertices": 904,
+    "triangles": 452
+  },
+  {
+    "name": "M4Logo Front_Material.012_0",
+    "vertices": 4,
+    "triangles": 2
+  },
+  {
+    "name": "M4Logo Front_Material.014_0",
+    "vertices": 4,
+    "triangles": 2
+  },
+  {
+    "name": "M4Logo Front_Material.013_0",
+    "vertices": 4,
+    "triangles": 2
+  },
+  {
+    "name": "M4Logo Front_Material.007_0",
+    "vertices": 856,
+    "triangles": 468
+  },
+  {
+    "name": "M4Logo Front_Material_0",
+    "vertices": 86,
+    "triangles": 108
+  },
+  {
+    "name": "M4Logo Back_Material.011_0",
+    "vertices": 845,
+    "triangles": 452
+  },
+  {
+    "name": "M4Logo Back_Material.012_0",
+    "vertices": 4,
+    "triangles": 2
+  },
+  {
+    "name": "M4Logo Back_Material.014_0",
+    "vertices": 4,
+    "triangles": 2
+  },
+  {
+    "name": "M4Logo Back_Material.013_0",
+    "vertices": 4,
+    "triangles": 2
+  },
+  {
+    "name": "M4Logo Back_Material.007_0",
+    "vertices": 567,
+    "triangles": 468
+  },
+  {
+    "name": "Hood_Car paint_0",
+    "vertices": 586,
+    "triangles": 1088
+  },
+  {
+    "name": "Grill Center_Material_0",
+    "vertices": 48,
+    "triangles": 24
+  },
+  {
+    "name": "Grill_Material_0",
+    "vertices": 7208,
+    "triangles": 9344
+  },
+  {
+    "name": "Front Window Frame_Material_0",
+    "vertices": 113,
+    "triangles": 148
+  },
+  {
+    "name": "Front Window_Glass_0",
+    "vertices": 104,
+    "triangles": 168
+  },
+  {
+    "name": "Front Wheels_Material.002_0",
+    "vertices": 2240,
+    "triangles": 2192
+  },
+  {
+    "name": "Front Wheels_Material.003_0",
+    "vertices": 2466,
+    "triangles": 2624
+  },
+  {
+    "name": "Front Wheels_Car rubber wheel_0",
+    "vertices": 19608,
+    "triangles": 16112
+  },
+  {
+    "name": "Front Wheels_Material_0",
+    "vertices": 5242,
+    "triangles": 4340
+  },
+  {
+    "name": "Front Splitter_Material_0",
+    "vertices": 126,
+    "triangles": 208
+  },
+  {
+    "name": "Front Skirts_Material_0",
+    "vertices": 382,
+    "triangles": 644
+  },
+  {
+    "name": "Front Seats_Material_0",
+    "vertices": 852,
+    "triangles": 1360
+  },
+  {
+    "name": "Front Lights Inner 2_Material.001_0",
+    "vertices": 414,
+    "triangles": 828
+  },
+  {
+    "name": "Front Lights Inner_Material.001_0",
+    "vertices": 288,
+    "triangles": 484
+  },
+  {
+    "name": "Front Lights Glass_Glass_0",
+    "vertices": 118,
+    "triangles": 180
+  },
+  {
+    "name": "Front Lights Deco_Material_0",
+    "vertices": 864,
+    "triangles": 432
+  },
+  {
+    "name": "Front Lights 2_Material.006_0",
+    "vertices": 806,
+    "triangles": 624
+  },
+  {
+    "name": "Front Lights_Material.006_0",
+    "vertices": 64,
+    "triangles": 88
+  },
+  {
+    "name": "Front Lights_Material.001_0",
+    "vertices": 160,
+    "triangles": 216
+  },
+  {
+    "name": "Front Lights_Material.004_0",
+    "vertices": 794,
+    "triangles": 428
+  },
+  {
+    "name": "Front Deco_Material_0",
+    "vertices": 1235,
+    "triangles": 908
+  },
+  {
+    "name": "Front Bumper_Car paint_0",
+    "vertices": 1283,
+    "triangles": 2344
+  },
+  {
+    "name": "Fenders Deco_Material_0",
+    "vertices": 454,
+    "triangles": 628
+  },
+  {
+    "name": "Fenders_Car paint_0",
+    "vertices": 994,
+    "triangles": 1360
+  },
+  {
+    "name": "Exhaust Pipes_Material.008_0",
+    "vertices": 3498,
+    "triangles": 4336
+  },
+  {
+    "name": "Ducktail_Material_0",
+    "vertices": 111,
+    "triangles": 184
+  },
+  {
+    "name": "Doors_Car paint_0",
+    "vertices": 592,
+    "triangles": 1084
+  },
+  {
+    "name": "Door Handle_Car paint_0",
+    "vertices": 156,
+    "triangles": 184
+  },
+  {
+    "name": "Diffuser Top_Material_0",
+    "vertices": 339,
+    "triangles": 598
+  },
+  {
+    "name": "Diffuser Sides_Material_0",
+    "vertices": 608,
+    "triangles": 1114
+  },
+  {
+    "name": "Diffuser Main_Material_0",
+    "vertices": 505,
+    "triangles": 914
+  },
+  {
+    "name": "Car Number Front_Num_0",
+    "vertices": 35,
+    "triangles": 48
+  },
+  {
+    "name": "Car Number Front_Material_0",
+    "vertices": 131,
+    "triangles": 240
+  },
+  {
+    "name": "Car Number Back_Num_0",
+    "vertices": 35,
+    "triangles": 48
+  },
+  {
+    "name": "Car Number Back_Material_0",
+    "vertices": 170,
+    "triangles": 240
+  },
+  {
+    "name": "Car Interior Armrest_Material_0",
+    "vertices": 54,
+    "triangles": 104
+  },
+  {
+    "name": "Car Interior_Material_0",
+    "vertices": 367,
+    "triangles": 658
+  },
+  {
+    "name": "Car Bottom_Material.001_0",
+    "vertices": 657,
+    "triangles": 1160
+  },
+  {
+    "name": "Back bumper_Car paint_0",
+    "vertices": 1186,
+    "triangles": 2130
+  },
+  {
+    "name": "Back Window Frame_Material_0",
+    "vertices": 113,
+    "triangles": 152
+  },
+  {
+    "name": "Back Window_Glass_0",
+    "vertices": 135,
+    "triangles": 224
+  },
+  {
+    "name": "Back Wheels_Material.002_0",
+    "vertices": 2212,
+    "triangles": 2192
+  },
+  {
+    "name": "Back Wheels_Material.003_0",
+    "vertices": 2466,
+    "triangles": 2624
+  },
+  {
+    "name": "Back Wheels_Material_0",
+    "vertices": 5272,
+    "triangles": 4220
+  },
+  {
+    "name": "Back Wheels_Car rubber wheel_0",
+    "vertices": 19312,
+    "triangles": 16112
+  },
+  {
+    "name": "Back Seats_Material_0",
+    "vertices": 816,
+    "triangles": 1582
+  },
+  {
+    "name": "Back Interior_Material_0",
+    "vertices": 136,
+    "triangles": 224
+  },
+  {
+    "name": "Back Fenders_Car paint_0",
+    "vertices": 953,
+    "triangles": 1706
+  },
+  {
+    "name": "BMWLogoBack_BMW logoW_0",
+    "vertices": 7,
+    "triangles": 4
+  },
+  {
+    "name": "BMWLogoBack_BMW logo_0",
+    "vertices": 7,
+    "triangles": 4
+  },
+  {
+    "name": "BMWLogoBack_BMW logoB_0",
+    "vertices": 40,
+    "triangles": 64
+  },
+  {
+    "name": "BMW Logo Front_BMW logoW_0",
+    "vertices": 7,
+    "triangles": 4
+  },
+  {
+    "name": "BMW Logo Front_BMW logo_0",
+    "vertices": 7,
+    "triangles": 4
+  },
+  {
+    "name": "BMW Logo Front_BMW logoB_0",
+    "vertices": 40,
+    "triangles": 64
+  },
+  {
+    "name": "Air Intakeer Net_Material_0",
+    "vertices": 5568,
+    "triangles": 2860
+  },
+  {
+    "name": "Air Intakeer_Material_0",
+    "vertices": 212,
+    "triangles": 424
+  }
+]
