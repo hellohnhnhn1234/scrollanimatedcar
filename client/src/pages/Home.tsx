@@ -25,13 +25,15 @@ import { FaqSection } from "@/components/FaqSection";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const DRIFT_GAME_URL =
+  "https://html5.gamemonetize.co/ef6sv06uq0ksnqhc9kq6v0u0soeksh0k/";
+
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedPaint, setSelectedPaint] = useState<PaintOption>(
     PAINT_OPTIONS[0]
   );
   const [inspectedPart, setInspectedPart] = useState<CarPartSpec | null>(null);
-  const [driveSubmitted, setDriveSubmitted] = useState(false);
   const [heroScrollProgress, setHeroScrollProgress] = useState(0);
   const [zoomMode, setZoomMode] = useState(false);
   const [isZoomedIn, setIsZoomedIn] = useState(false);
@@ -161,13 +163,12 @@ export default function Home() {
               Interior
             </a>
             <a
-              href="#drive"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection("drive");
-              }}
+              href={DRIFT_GAME_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMenuOpen(false)}
             >
-              Book a drive <ArrowUpRight size={14} />
+              Drive it now <ArrowUpRight size={14} />
             </a>
           </nav>
           <button
@@ -375,32 +376,26 @@ export default function Home() {
       {/* SECTION 6: Editorial FAQ */}
       <FaqSection />
 
-      {/* Private Track Session CTA & Attribution Footer */}
+      {/* Drive It Now CTA & Attribution Footer */}
       <section className="details-section" id="drive">
         <div className="details-inner">
           <div className="drive-banner">
             <div>
-              <span className="drive-kicker">PRIVATE TRACK SESSION</span>
-              <h3>Experience the M4 on tarmac.</h3>
+              <span className="drive-kicker">INTERACTIVE DRIFT SESSION</span>
+              <h3>Take the M4 out on tarmac.</h3>
               <p>
-                Reserve a closed-circuit telemetry session with an M factory
-                instructor.
+                Launch the BMW M4 drift experience directly in your browser.
               </p>
             </div>
             <div className="drive-actions">
-              {driveSubmitted ? (
-                <div className="drive-confirmed">
-                  SESSION REQUESTED — CONCIERGE WILL CONTACT YOU
-                </div>
-              ) : (
-                <button
-                  type="button"
-                  className="drive-cta"
-                  onClick={() => setDriveSubmitted(true)}
-                >
-                  Book a drive <ArrowUpRight size={16} />
-                </button>
-              )}
+              <a
+                href={DRIFT_GAME_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="drive-cta"
+              >
+                Drive it now <ArrowUpRight size={16} />
+              </a>
               <a
                 href="#top"
                 onClick={(e) => {
